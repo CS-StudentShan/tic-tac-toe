@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Tic Tac Toe</title>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Landing Screen -->
+    <div id="landing-screen" class="screen active">
+        <div class="logo-container">
+            <h1 class="neon-text">TIC TAC TOE</h1>
+            <p class="subtitle">NEON ARCADE MULTIPLAYER</p>
+        </div>
+
+        <div class="form-container">
+            <input type="text" id="username" placeholder="ENTER USERNAME" autocomplete="off" maxlength="15">
+            <div class="action-buttons">
+                <button id="btn-create" class="neon-btn red">CREATE ROOM</button>
+                <button id="btn-ai" class="neon-btn accent" style="margin-top: -5px;">PLAY VS AI</button>
+                <div class="divider">OR</div>
+                <input type="text" id="room-code-input" placeholder="ROOM CODE (6 CHARS)" autocomplete="off" maxlength="6">
+                <button id="btn-join" class="neon-btn cyan">JOIN ROOM</button>
+            </div>
+            <p id="error-msg" class="error-msg"></p>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen">
+        <div class="game-header">
+            <div class="room-info">ROOM: <span id="display-room-code" class="neon-text accent">------</span></div>
+            <div class=" spectators-info">SPECTATORS: <span id="spectator-count">0</span></div>
+        </div>
+
+        <div class="arena">
+            <!-- Game Board Area -->
+            <div class="board-container">
+                <div class="players-hud">
+                    <div id="player-x-card" class="player-card x-card">
+                        <div class="symbol">X</div>
+                        <div id="player-x-name" class="name">WAITING...</div>
+                        <div class="score">WINS: <span id="player-x-score">0</span></div>
+                    </div>
+                    <div class="vs">VS</div>
+                    <div id="player-o-card" class="player-card o-card">
+                        <div class="symbol">O</div>
+                        <div id="player-o-name" class="name">WAITING...</div>
+                        <div class="score">WINS: <span id="player-o-score">0</span></div>
+                    </div>
+                </div>
+
+                <div class="status-bar" id="status-bar">WAITING FOR OPPONENT...</div>
+
+                <div class="board" id="board">
+                    <div class="cell" data-index="0"></div>
+                    <div class="cell" data-index="1"></div>
+                    <div class="cell" data-index="2"></div>
+                    <div class="cell" data-index="3"></div>
+                    <div class="cell" data-index="4"></div>
+                    <div class="cell" data-index="5"></div>
+                    <div class="cell" data-index="6"></div>
+                    <div class="cell" data-index="7"></div>
+                    <div class="cell" data-index="8"></div>
+                </div>
+            </div>
+
+            <!-- Chat Area -->
+            <div class="chat-container">
+                <div class="chat-header">LIVE BATTLE CHAT</div>
+                <div class="chat-messages" id="chat-messages">
+                    <div class="system-msg">Welcome to the Neon Arena!</div>
+                </div>
+                <form class="chat-input" id="chat-form">
+                    <input type="text" id="chat-input" placeholder="TRASH TALK HERE..." autocomplete="off">
+                    <button type="submit" class="send-btn">SEND</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Overlay: Game Over -->
+        <div id="game-over-overlay" class="overlay hidden">
+            <div class="overlay-content">
+                <h2 id="result-title" class="neon-text">GAME OVER</h2>
+                <p id="result-desc"></p>
+                <div class="rematch-section">
+                    <p id="rematch-status">Waiting for votes...</p>
+                    <button id="btn-rematch" class="neon-btn accent">VOTE REMATCH</button>
+                </div>
+                <button id="btn-leave" class="leave-btn">LEAVE ROOM</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
